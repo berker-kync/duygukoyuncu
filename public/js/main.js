@@ -385,6 +385,11 @@ if (!still.matches) {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('trace'); sheets.unobserve(e.target); }
   }, { threshold: 0.35 });
   document.querySelectorAll('.sheet').forEach((el) => sheets.observe(el));
+  // Section dividers draw in like dimension lines.
+  const heads = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('drawn'); heads.unobserve(e.target); }
+  }, { threshold: 0.2 });
+  document.querySelectorAll('main > section').forEach((el) => heads.observe(el));
 }
 
 // The faint background drawings drift a little against the scroll.
