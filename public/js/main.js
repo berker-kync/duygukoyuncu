@@ -1,5 +1,4 @@
 import * as THREE from '../vendor/three.module.min.js';
-import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import { TEETH, PLANETS, RADIUS, CENTER_DISTANCE, RATIO, externalGear, internalGear, pose } from './gears.js';
 
 const $ = (id) => document.getElementById(id);
@@ -27,19 +26,21 @@ const tube = (outer, inner, depth, z) => {
   if (inner) s.holes.push(circle(inner));
   return extrude(s, depth, z);
 };
-const metal = (color, roughness, metalness = 1) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+// Blueprint look: solid blue faces that hide what is behind them, drawn over with white edges.
+// polygonOffset pushes the faces back so their own edges are never swallowed.
+const face = (color) =>
+  new THREE.MeshLambertMaterial({ color, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 const MATERIAL = {
-  ring: () => metal(0x6d7b78, 0.42, 0.85),
-  planets: () => metal(0xd5dbda, 0.26),
-  sun: () => metal(0xe3a93c, 0.27),
-  carrier: () => metal(0x3d5199, 0.36, 0.75),
+  ring: () => face(0x12437f),
+  planets: () => face(0x1a5296),
+  sun: () => face(0x1c5aa3),
+  carrier: () => face(0x164c8d),
 };
-const lineMaterial = new THREE.LineBasicMaterial({ color: 0x14231d, transparent: true, opacity: 0.62 });
+const LINE = { white: new THREE.LineBasicMaterial({ color: 0xeaf2ff }), cyan: new THREE.LineBasicMaterial({ color: 0x9fd8ff }) };
 
 function solid(geometry, material) {
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.castShadow = mesh.receiveShadow = true;
-  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 28), lineMaterial));
+  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 28), material.userData.line ?? LINE.white));
   return mesh;
 }
 
@@ -78,6 +79,7 @@ function makeRing() {
 function makeSun() {
   const g = new THREE.Group();
   const m = MATERIAL.sun();
+  m.userData.line = LINE.cyan;
   const s = toShape(externalGear(TEETH.sun));
   s.holes.push(circle(3));
   g.add(solid(extrude(s, WIDTH, -WIDTH / 2), m));
@@ -92,7 +94,7 @@ function makePlanet() {
   const s = toShape(externalGear(TEETH.planet));
   s.holes.push(circle(3.6));
   g.add(solid(extrude(s, WIDTH, -WIDTH / 2), m));
-  const bush = MATERIAL.sun();
+  const bush = MATERIAL.ring();
   g.add(solid(tube(3.6, 2.55, WIDTH + 0.6, -WIDTH / 2 - 0.3), bush));
   g.userData.materials = [m, bush];
   return g;
@@ -132,24 +134,11 @@ function makeCarrier() {
 /* ---------- scene ---------- */
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); // throws without WebGL: page stays text
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
-scene.environmentIntensity = 0.75;
-pmrem.dispose();
-
-const key = new THREE.DirectionalLight(0xfff4e0, 2.1);
+scene.add(new THREE.HemisphereLight(0xcfe4ff, 0x0a2c55, 1.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.4);
 key.position.set(-50, 90, 110);
-key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
-Object.assign(key.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 10, far: 320 });
-key.shadow.bias = -0.0006;
-key.shadow.normalBias = 0.12;
 scene.add(key);
 
 const camera = new THREE.PerspectiveCamera(24, 1, 10, 2000);
@@ -178,8 +167,14 @@ for (const p of Object.values(parts)) {
 /* ---------- balloons ---------- */
 
 const SVG = 'http://www.w3.org/2000/svg';
-Object.values(parts).forEach((p, i) => {
-  p.balloon = $('balloons').appendChild(Object.assign(document.createElement('div'), { className: 'balloon', textContent: i + 1 }));
+Object.entries(parts).forEach(([name, p], i) => {
+  const link = document.querySelector(`[data-part="${name}"] a`);
+  p.balloon = $('balloons').appendChild(Object.assign(document.createElement('a'), {
+    className: 'balloon', textContent: i + 1, href: link.getAttribute('href'), tabIndex: -1,
+  }));
+  p.balloon.setAttribute('aria-label', link.querySelector('.will').textContent);
+  p.balloon.addEventListener('pointerenter', () => { highlighted = name; needsFrame = true; });
+  p.balloon.addEventListener('pointerleave', () => { highlighted = null; needsFrame = true; });
   p.line = $('leaders').appendChild(document.createElementNS(SVG, 'line'));
   p.dot = $('leaders').appendChild(document.createElementNS(SVG, 'circle'));
   p.dot.setAttribute('r', 3);
@@ -196,6 +191,7 @@ let holding = false;
 let highlighted = null;
 let view = null;
 let needsFrame = true;
+let heroOnScreen = true;
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (t) => t * t * (3 - 2 * t);
@@ -235,8 +231,12 @@ addEventListener('pointermove', (e) => {
   aimY = (e.clientY / innerHeight) * 2 - 1;
 });
 for (const li of document.querySelectorAll('[data-part]')) {
-  li.addEventListener('pointerenter', () => { highlighted = li.dataset.part; needsFrame = true; });
-  li.addEventListener('pointerleave', () => { highlighted = null; needsFrame = true; });
+  const on = () => { highlighted = li.dataset.part; needsFrame = true; };
+  const off = () => { highlighted = null; needsFrame = true; };
+  li.addEventListener('pointerenter', on);
+  li.addEventListener('pointerleave', off);
+  li.addEventListener('focusin', on);
+  li.addEventListener('focusout', off);
 }
 still.addEventListener('change', () => { introTime = 9; needsFrame = true; });
 
@@ -245,25 +245,21 @@ still.addEventListener('change', () => { introTime = 9; needsFrame = true; });
 function layout() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   const box = canvas.getBoundingClientRect();
-  const intro = document.querySelector('.intro').getBoundingClientRect();
-  const plate = document.querySelector('.plate').getBoundingClientRect();
-  // Wide: right of the name, running the full height above the plate. Narrow: between name and plate.
-  const wide = w > 700 && innerWidth > innerHeight;
-  const left = wide ? w * 0.38 : 0;
-  const top = (wide ? 0 : intro.bottom) - box.top;
-  const right = w;
-  const bottom = plate.top - box.top;
-  const W = right - left, H = bottom - top;
+  const s = stage.getBoundingClientRect();
+  const W = s.width, H = s.height;
   // Apart, the stack is long and low; assembled it is roughly round.
-  view = { w, h, cx: (left + right) / 2, cy: (top + bottom) / 2, apart: Math.min(W / 1.24, H / 0.88), assembled: Math.min(W, H) };
+  view = {
+    w, h, cx: s.left - box.left + W * (W > H ? 0.56 : 0.5), cy: s.top - box.top + H / 2,
+    apart: Math.min(W / 1.18, H / 0.86), assembled: Math.min(W, H) * 0.96,
+  };
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setSize(w, h, false);
   needsFrame = true;
 }
-const observer = new ResizeObserver(layout);
-[canvas, document.querySelector('.plate')].forEach((el) => observer.observe(el));
-addEventListener('resize', layout);
+new ResizeObserver(layout).observe(stage);
 document.fonts?.ready.then(layout);
+new IntersectionObserver(([e]) => { heroOnScreen = e.isIntersecting; if (!heroOnScreen) setHolding(false); needsFrame = true; })
+  .observe(canvas);
 
 /* ---------- frame ---------- */
 
@@ -307,7 +303,7 @@ function update(dt) {
     const drift = calm ? 0 : Math.sin(now * 0.8 + i * 1.3) * 0.9;
     part.node.position.z = (part.z + drift) * (1 - t) + (part.from - part.z) * (1 - arrive) * (1 - t);
     part.glow += ((highlighted === name ? 1 : 0) - part.glow) * (calm ? 1 : 1 - Math.exp(-dt * 10));
-    for (const m of part.materials) m.emissive.setScalar(part.glow * 0.22);
+    for (const m of part.materials) m.emissive.setRGB(part.glow * 0.08, part.glow * 0.2, part.glow * 0.36);
   });
 
   const k = 1 - Math.exp(-dt * 3);
@@ -355,17 +351,17 @@ function readout() {
   const inRpm = (speed * toRpm).toFixed(1), outRpm = ((speed / RATIO) * toRpm).toFixed(1);
   if (inRpm !== shownIn) $('rpm-in').textContent = shownIn = inRpm;
   if (outRpm !== shownOut) $('rpm-out').textContent = shownOut = outRpm;
-  if (progress === 1) setState('Assembled, for now');
+  if (progress === 1) setState('Assembled');
   else if (holding) setState('Assembling');
-  else if (progress > 0) setState('Not finished yet');
-  else setState('In pieces');
+  else if (progress > 0) setState('Coming apart');
+  else setState('Exploded view');
 }
 
 let last = performance.now();
 renderer.setAnimationLoop((t) => {
   const dt = Math.min(0.05, Math.max(0, (t - last) / 1000));
   last = t;
-  if (!view || (still.matches && !needsFrame)) return;
+  if (!view || !heroOnScreen || (still.matches && !needsFrame)) return;
   needsFrame = false;
   update(dt);
   camera.updateMatrixWorld();
@@ -377,3 +373,22 @@ renderer.setAnimationLoop((t) => {
 
 root.classList.add('ready');
 layout();
+
+/* ---------- page ---------- */
+
+// Project drawings trace themselves in once, when they first scroll into view. They rest fully drawn.
+if (!still.matches) {
+  const sheets = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('trace'); sheets.unobserve(e.target); }
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.sheet').forEach((el) => sheets.observe(el));
+}
+
+// The faint background drawings drift a little against the scroll.
+const backdrop = document.querySelector('.backdrop');
+let drifting = false;
+addEventListener('scroll', () => {
+  if (drifting || still.matches) return;
+  drifting = true;
+  requestAnimationFrame(() => { backdrop.style.setProperty('--drift', `${scrollY}px`); drifting = false; });
+}, { passive: true });

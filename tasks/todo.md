@@ -1,16 +1,18 @@
-# Under-construction one-pager
+# Blueprint portfolio (Nov 2026)
 
-- [x] Vendor three.js 0.170.0 and fonts (self-hosted)
-- [x] `js/gears.js`: involute profiles, with a Node mesh check
-- [x] `index.html`, `styles.css`, `js/main.js`
-- [x] Layout checks: 1440x860, 1290x760, 1024x768, 812x375, 375x812, 320x640
-- [x] Pointer, keyboard, reduced motion, no JS, no WebGL
-- [x] Favicon, share image
+- [x] Self-host B612 for body text
+- [x] One-page portfolio from the CV: profile, 5 roles, 7 projects, education, skills, languages
+- [x] Blueprint look: white linework on blue, drawing grid, title-block footer
+- [x] Original line drawings of her projects (slider-crank, landing gear, heat exchanger) plus an involute gear pair, reused faintly in the background
+- [x] Gearbox kept, redrawn as blueprint linework; balloons link to sections
+- [x] Checks: 1328 and 1440 desktop, 375 and 320 phone, hold to assemble, reduced motion, no JS
+- [x] Privacy: no email, phone or district anywhere in the shipped files
+- [x] New share image
 
 ## Review
 
-- `node tests/gears.test.js`: no tooth overlap at 595 positions over a full carrier turn; a control case out of phase does collide.
-- Holding assembles and settles at 60 rpm in / 17.1 rpm out (3.5:1); releasing takes it apart. No console errors; all requests same-origin.
-- Reduced motion switches instantly, with no spin. Without JS or WebGL the name, message and parts list remain.
-- Pointer and key holds were tested with synthetic events in Chromium. Not tested: a physical phone, Safari, Firefox.
+- `node tests/gears.test.js` passes (595 positions, no overlap, 3.5:1).
+- No horizontal scroll at 320 or 375; no console errors.
+- Left out until she supplies the right text: "Energy Engineering" (description duplicates the landing gear project) and "Thermodynamics 2" (text cut off).
+- Not tested: a physical phone, Safari, Firefox.
 - Deploy: `git push origin main`. Cloudflare Pages project `duygukoyuncu` (Git integration, branch `main`) publishes `public/`; no framework, no build command.

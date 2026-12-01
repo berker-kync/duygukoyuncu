@@ -4,56 +4,270 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Duygu Koyuncu, Mechanical Engineer</title>
-  <meta name="description" content="Portfolio and résumé of Duygu Koyuncu, mechanical engineer. The site is under construction.">
-  <meta name="theme-color" content="#9db3a5">
+  <meta name="description" content="Duygu Koyuncu is a mechanical engineer in Ankara working on propulsion and power systems for aircraft and UAV platforms.">
+  <meta name="theme-color" content="#0e3a6e">
   <link rel="canonical" href="https://duygukoyuncu.com/">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://duygukoyuncu.com/">
   <meta property="og:title" content="Duygu Koyuncu, Mechanical Engineer">
-  <meta property="og:description" content="Portfolio and résumé, currently in pieces. Hold to assemble.">
+  <meta property="og:description" content="Propulsion and power systems for aircraft and UAV platforms. Ankara, Türkiye.">
   <meta property="og:image" content="https://duygukoyuncu.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/b612-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <div class="page">
+  <a class="skip" href="#profile">Skip to content</a>
+
+  <!-- Drawings used in the project sheets and, faintly, behind the page. Original linework. -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="dwg-slider-crank" viewBox="0 0 200 140">
+      <path class="cl" d="M10 85H190M45 40V128"/>
+      <circle class="hid" cx="45" cy="85" r="26"/>
+      <path d="M45 85L58 62.5L134.8 85"/>
+      <circle cx="45" cy="85" r="5"/><circle cx="58" cy="62.5" r="4"/><circle cx="134.8" cy="85" r="4"/>
+      <rect x="121" y="74" width="28" height="22" rx="1"/>
+      <path d="M108 72H182M108 98H182"/>
+      <path class="hatch" d="M112 72l-5-6M122 72l-5-6M132 72l-5-6M142 72l-5-6M152 72l-5-6M162 72l-5-6M172 72l-5-6M182 72l-5-6M112 104l-5-6M122 104l-5-6M132 104l-5-6M142 104l-5-6M152 104l-5-6M162 104l-5-6M172 104l-5-6M182 104l-5-6"/>
+      <path d="M38 100H52L45 90Z"/>
+      <path class="hatch" d="M34 106l4-6M40 106l4-6M46 106l4-6M52 106l4-6"/>
+      <path class="dim" d="M58 52L134.8 74M58 52v-6M134.8 74v-6"/>
+      <text x="92" y="52" class="note">L = 80</text>
+      <text x="16" y="24" class="note">RELEASE LINKAGE · SLIDER-CRANK</text>
+    </symbol>
+
+    <symbol id="dwg-landing-gear" viewBox="0 0 200 140">
+      <path d="M14 26H186M30 20H170"/>
+      <path d="M86 26C84 48 62 78 50 96M114 26C116 48 138 78 150 96"/>
+      <path d="M92 26C90 50 68 80 56 98M108 26C110 50 132 80 144 98"/>
+      <circle cx="47" cy="106" r="22"/><circle cx="47" cy="106" r="15"/><circle cx="47" cy="106" r="4"/>
+      <circle cx="153" cy="106" r="22"/><circle cx="153" cy="106" r="15"/><circle cx="153" cy="106" r="4"/>
+      <path d="M8 128H192"/>
+      <path class="hatch" d="M14 134l6-6M26 134l6-6M38 134l6-6M50 134l6-6M62 134l6-6M74 134l6-6M86 134l6-6M98 134l6-6M110 134l6-6M122 134l6-6M134 134l6-6M146 134l6-6M158 134l6-6M170 134l6-6M182 134l6-6"/>
+      <path class="cl" d="M100 12V128M47 80V132M153 80V132"/>
+      <path class="dim" d="M47 64H153M47 60v8M153 60v8"/>
+      <text x="80" y="60" class="note">TRACK</text>
+      <text x="14" y="14" class="note">MAIN GEAR · FRONT VIEW</text>
+    </symbol>
+
+    <symbol id="dwg-heat-exchanger" viewBox="0 0 200 140">
+      <path d="M36 44H164M36 96H164"/>
+      <path d="M36 44C20 44 16 60 16 70C16 80 20 96 36 96M164 44C180 44 184 60 184 70C184 80 180 96 164 96"/>
+      <path d="M40 44V96M160 44V96"/>
+      <path class="hid" d="M40 54H160M40 62H160M40 70H160M40 78H160M40 86H160"/>
+      <path d="M72 44V84M104 56V96M136 44V84"/>
+      <path d="M58 44V26H74V44M58 26H74M126 96V114H142V96M126 114H142"/>
+      <path d="M8 66V74M188 66V74"/>
+      <path class="cl" d="M6 70H194"/>
+      <path class="flow" d="M66 8V22M62 16L66 22L70 16M134 118V132M130 126L134 132L138 126"/>
+      <text x="76" y="18" class="note">SHELL IN</text>
+      <text x="146" y="110" class="note">SHELL OUT</text>
+      <text x="16" y="138" class="note">SHELL &amp; TUBE · ONE PASS</text>
+    </symbol>
+
+    <symbol id="dwg-gear-pair" viewBox="-60 -62 200 124">
+      <path class="cl" d="M-58 0H138M0 -60V60M84 -60V60"/>
+      <circle class="hid" r="48"/><circle class="hid" cx="84" r="36"/>
+      <path d="M42.87 -3.31L44.97 -3.47L45.96 -3.41L46.96 -3.23L47.97 -2.96L48.97 -2.63L49.98 -2.23L50.98 -1.77L51.98 -1.26L51.98 1.26L50.98 1.77L49.98 2.23L48.97 2.63L47.97 2.96L46.96 3.23L45.96 3.41L44.97 3.47L42.87 3.31L42.27 7.90L44.34 8.29L45.28 8.60L46.20 9.04L47.10 9.55L47.99 10.14L48.85 10.78L49.71 11.48L50.54 12.24L49.89 14.67L48.79 14.91L47.70 15.09L46.63 15.21L45.57 15.28L44.53 15.27L43.52 15.19L42.54 14.99L40.56 14.29L38.78 18.57L40.68 19.48L41.51 20.03L42.29 20.69L43.02 21.42L43.73 22.21L44.40 23.06L45.04 23.96L45.65 24.90L44.39 27.08L43.27 27.03L42.17 26.92L41.10 26.76L40.06 26.55L39.06 26.28L38.10 25.93L37.21 25.49L35.47 24.30L32.66 27.98L34.25 29.35L34.91 30.09L35.49 30.93L36.01 31.83L36.49 32.77L36.92 33.77L37.30 34.80L37.65 35.87L35.87 37.65L34.80 37.30L33.77 36.92L32.77 36.49L31.83 36.01L30.93 35.49L30.09 34.91L29.35 34.25L27.98 32.66L24.30 35.47L25.49 37.21L25.93 38.10L26.28 39.06L26.55 40.06L26.76 41.10L26.92 42.17L27.03 43.27L27.08 44.39L24.90 45.65L23.96 45.04L23.06 44.40L22.21 43.73L21.42 43.02L20.69 42.29L20.03 41.51L19.48 40.68L18.57 38.78L14.29 40.56L14.99 42.54L15.19 43.52L15.27 44.53L15.28 45.57L15.21 46.63L15.09 47.70L14.91 48.79L14.67 49.89L12.24 50.54L11.48 49.71L10.78 48.85L10.14 47.99L9.55 47.10L9.04 46.20L8.60 45.28L8.29 44.34L7.90 42.27L3.31 42.87L3.47 44.97L3.41 45.96L3.23 46.96L2.96 47.97L2.63 48.97L2.23 49.98L1.77 50.98L1.26 51.98L-1.26 51.98L-1.77 50.98L-2.23 49.98L-2.63 48.97L-2.96 47.97L-3.23 46.96L-3.41 45.96L-3.47 44.97L-3.31 42.87L-7.90 42.27L-8.29 44.34L-8.60 45.28L-9.04 46.20L-9.55 47.10L-10.14 47.99L-10.78 48.85L-11.48 49.71L-12.24 50.54L-14.67 49.89L-14.91 48.79L-15.09 47.70L-15.21 46.63L-15.28 45.57L-15.27 44.53L-15.19 43.52L-14.99 42.54L-14.29 40.56L-18.57 38.78L-19.48 40.68L-20.03 41.51L-20.69 42.29L-21.42 43.02L-22.21 43.73L-23.06 44.40L-23.96 45.04L-24.90 45.65L-27.08 44.39L-27.03 43.27L-26.92 42.17L-26.76 41.10L-26.55 40.06L-26.28 39.06L-25.93 38.10L-25.49 37.21L-24.30 35.47L-27.98 32.66L-29.35 34.25L-30.09 34.91L-30.93 35.49L-31.83 36.01L-32.77 36.49L-33.77 36.92L-34.80 37.30L-35.87 37.65L-37.65 35.87L-37.30 34.80L-36.92 33.77L-36.49 32.77L-36.01 31.83L-35.49 30.93L-34.91 30.09L-34.25 29.35L-32.66 27.98L-35.47 24.30L-37.21 25.49L-38.10 25.93L-39.06 26.28L-40.06 26.55L-41.10 26.76L-42.17 26.92L-43.27 27.03L-44.39 27.08L-45.65 24.90L-45.04 23.96L-44.40 23.06L-43.73 22.21L-43.02 21.42L-42.29 20.69L-41.51 20.03L-40.68 19.48L-38.78 18.57L-40.56 14.29L-42.54 14.99L-43.52 15.19L-44.53 15.27L-45.57 15.28L-46.63 15.21L-47.70 15.09L-48.79 14.91L-49.89 14.67L-50.54 12.24L-49.71 11.48L-48.85 10.78L-47.99 10.14L-47.10 9.55L-46.20 9.04L-45.28 8.60L-44.34 8.29L-42.27 7.90L-42.87 3.31L-44.97 3.47L-45.96 3.41L-46.96 3.23L-47.97 2.96L-48.97 2.63L-49.98 2.23L-50.98 1.77L-51.98 1.26L-51.98 -1.26L-50.98 -1.77L-49.98 -2.23L-48.97 -2.63L-47.97 -2.96L-46.96 -3.23L-45.96 -3.41L-44.97 -3.47L-42.87 -3.31L-42.27 -7.90L-44.34 -8.29L-45.28 -8.60L-46.20 -9.04L-47.10 -9.55L-47.99 -10.14L-48.85 -10.78L-49.71 -11.48L-50.54 -12.24L-49.89 -14.67L-48.79 -14.91L-47.70 -15.09L-46.63 -15.21L-45.57 -15.28L-44.53 -15.27L-43.52 -15.19L-42.54 -14.99L-40.56 -14.29L-38.78 -18.57L-40.68 -19.48L-41.51 -20.03L-42.29 -20.69L-43.02 -21.42L-43.73 -22.21L-44.40 -23.06L-45.04 -23.96L-45.65 -24.90L-44.39 -27.08L-43.27 -27.03L-42.17 -26.92L-41.10 -26.76L-40.06 -26.55L-39.06 -26.28L-38.10 -25.93L-37.21 -25.49L-35.47 -24.30L-32.66 -27.98L-34.25 -29.35L-34.91 -30.09L-35.49 -30.93L-36.01 -31.83L-36.49 -32.77L-36.92 -33.77L-37.30 -34.80L-37.65 -35.87L-35.87 -37.65L-34.80 -37.30L-33.77 -36.92L-32.77 -36.49L-31.83 -36.01L-30.93 -35.49L-30.09 -34.91L-29.35 -34.25L-27.98 -32.66L-24.30 -35.47L-25.49 -37.21L-25.93 -38.10L-26.28 -39.06L-26.55 -40.06L-26.76 -41.10L-26.92 -42.17L-27.03 -43.27L-27.08 -44.39L-24.90 -45.65L-23.96 -45.04L-23.06 -44.40L-22.21 -43.73L-21.42 -43.02L-20.69 -42.29L-20.03 -41.51L-19.48 -40.68L-18.57 -38.78L-14.29 -40.56L-14.99 -42.54L-15.19 -43.52L-15.27 -44.53L-15.28 -45.57L-15.21 -46.63L-15.09 -47.70L-14.91 -48.79L-14.67 -49.89L-12.24 -50.54L-11.48 -49.71L-10.78 -48.85L-10.14 -47.99L-9.55 -47.10L-9.04 -46.20L-8.60 -45.28L-8.29 -44.34L-7.90 -42.27L-3.31 -42.87L-3.47 -44.97L-3.41 -45.96L-3.23 -46.96L-2.96 -47.97L-2.63 -48.97L-2.23 -49.98L-1.77 -50.98L-1.26 -51.98L1.26 -51.98L1.77 -50.98L2.23 -49.98L2.63 -48.97L2.96 -47.97L3.23 -46.96L3.41 -45.96L3.47 -44.97L3.31 -42.87L7.90 -42.27L8.29 -44.34L8.60 -45.28L9.04 -46.20L9.55 -47.10L10.14 -47.99L10.78 -48.85L11.48 -49.71L12.24 -50.54L14.67 -49.89L14.91 -48.79L15.09 -47.70L15.21 -46.63L15.28 -45.57L15.27 -44.53L15.19 -43.52L14.99 -42.54L14.29 -40.56L18.57 -38.78L19.48 -40.68L20.03 -41.51L20.69 -42.29L21.42 -43.02L22.21 -43.73L23.06 -44.40L23.96 -45.04L24.90 -45.65L27.08 -44.39L27.03 -43.27L26.92 -42.17L26.76 -41.10L26.55 -40.06L26.28 -39.06L25.93 -38.10L25.49 -37.21L24.30 -35.47L27.98 -32.66L29.35 -34.25L30.09 -34.91L30.93 -35.49L31.83 -36.01L32.77 -36.49L33.77 -36.92L34.80 -37.30L35.87 -37.65L37.65 -35.87L37.30 -34.80L36.92 -33.77L36.49 -32.77L36.01 -31.83L35.49 -30.93L34.91 -30.09L34.25 -29.35L32.66 -27.98L35.47 -24.30L37.21 -25.49L38.10 -25.93L39.06 -26.28L40.06 -26.55L41.10 -26.76L42.17 -26.92L43.27 -27.03L44.39 -27.08L45.65 -24.90L45.04 -23.96L44.40 -23.06L43.73 -22.21L43.02 -21.42L42.29 -20.69L41.51 -20.03L40.68 -19.48L38.78 -18.57L40.56 -14.29L42.54 -14.99L43.52 -15.19L44.53 -15.27L45.57 -15.28L46.63 -15.21L47.70 -15.09L48.79 -14.91L49.89 -14.67L50.54 -12.24L49.71 -11.48L48.85 -10.78L47.99 -10.14L47.10 -9.55L46.20 -9.04L45.28 -8.60L44.34 -8.29L42.27 -7.90Z"/>
+      <path transform="translate(84 0) rotate(170)" d="M30.85 -3.02L33.67 -3.30L34.56 -3.25L35.46 -3.08L36.36 -2.83L37.27 -2.52L38.18 -2.13L39.08 -1.69L39.98 -1.19L39.98 1.19L39.08 1.69L38.18 2.13L37.27 2.52L36.36 2.83L35.46 3.08L34.56 3.25L33.67 3.30L30.85 3.02L30.03 7.71L32.77 8.41L33.59 8.76L34.37 9.23L35.14 9.77L35.88 10.38L36.60 11.05L37.30 11.78L37.98 12.56L37.17 14.79L36.15 14.95L35.15 15.06L34.16 15.11L33.20 15.10L32.26 15.03L31.36 14.87L30.51 14.62L27.96 13.39L25.58 17.51L27.91 19.11L28.56 19.72L29.15 20.43L29.68 21.20L30.17 22.03L30.62 22.91L31.02 23.83L31.39 24.79L29.87 26.61L28.85 26.41L27.88 26.17L26.93 25.88L26.03 25.55L25.18 25.15L24.38 24.70L23.67 24.17L21.69 22.15L18.05 25.21L19.69 27.51L20.09 28.30L20.40 29.17L20.64 30.07L20.81 31.02L20.93 32.00L21.00 33.00L21.02 34.03L18.96 35.22L18.08 34.69L17.24 34.13L16.46 33.53L15.73 32.91L15.06 32.25L14.46 31.55L13.98 30.81L12.81 28.23L8.34 29.86L9.10 32.58L9.20 33.47L9.19 34.38L9.11 35.32L8.95 36.27L8.73 37.23L8.45 38.20L8.11 39.17L5.78 39.58L5.12 38.78L4.53 37.97L3.99 37.14L3.52 36.30L3.12 35.46L2.80 34.60L2.60 33.73L2.38 30.91L-2.38 30.91L-2.60 33.73L-2.80 34.60L-3.12 35.46L-3.52 36.30L-3.99 37.14L-4.53 37.97L-5.12 38.78L-5.78 39.58L-8.11 39.17L-8.45 38.20L-8.73 37.23L-8.95 36.27L-9.11 35.32L-9.19 34.38L-9.20 33.47L-9.10 32.58L-8.34 29.86L-12.81 28.23L-13.98 30.81L-14.46 31.55L-15.06 32.25L-15.73 32.91L-16.46 33.53L-17.24 34.13L-18.08 34.69L-18.96 35.22L-21.02 34.03L-21.00 33.00L-20.93 32.00L-20.81 31.02L-20.64 30.07L-20.40 29.17L-20.09 28.30L-19.69 27.51L-18.05 25.21L-21.69 22.15L-23.67 24.17L-24.38 24.70L-25.18 25.15L-26.03 25.55L-26.93 25.88L-27.88 26.17L-28.85 26.41L-29.87 26.61L-31.39 24.79L-31.02 23.83L-30.62 22.91L-30.17 22.03L-29.68 21.20L-29.15 20.43L-28.56 19.72L-27.91 19.11L-25.58 17.51L-27.96 13.39L-30.51 14.62L-31.36 14.87L-32.26 15.03L-33.20 15.10L-34.16 15.11L-35.15 15.06L-36.15 14.95L-37.17 14.79L-37.98 12.56L-37.30 11.78L-36.60 11.05L-35.88 10.38L-35.14 9.77L-34.37 9.23L-33.59 8.76L-32.77 8.41L-30.03 7.71L-30.85 3.02L-33.67 3.30L-34.56 3.25L-35.46 3.08L-36.36 2.83L-37.27 2.52L-38.18 2.13L-39.08 1.69L-39.98 1.19L-39.98 -1.19L-39.08 -1.69L-38.18 -2.13L-37.27 -2.52L-36.36 -2.83L-35.46 -3.08L-34.56 -3.25L-33.67 -3.30L-30.85 -3.02L-30.03 -7.71L-32.77 -8.41L-33.59 -8.76L-34.37 -9.23L-35.14 -9.77L-35.88 -10.38L-36.60 -11.05L-37.30 -11.78L-37.98 -12.56L-37.17 -14.79L-36.15 -14.95L-35.15 -15.06L-34.16 -15.11L-33.20 -15.10L-32.26 -15.03L-31.36 -14.87L-30.51 -14.62L-27.96 -13.39L-25.58 -17.51L-27.91 -19.11L-28.56 -19.72L-29.15 -20.43L-29.68 -21.20L-30.17 -22.03L-30.62 -22.91L-31.02 -23.83L-31.39 -24.79L-29.87 -26.61L-28.85 -26.41L-27.88 -26.17L-26.93 -25.88L-26.03 -25.55L-25.18 -25.15L-24.38 -24.70L-23.67 -24.17L-21.69 -22.15L-18.05 -25.21L-19.69 -27.51L-20.09 -28.30L-20.40 -29.17L-20.64 -30.07L-20.81 -31.02L-20.93 -32.00L-21.00 -33.00L-21.02 -34.03L-18.96 -35.22L-18.08 -34.69L-17.24 -34.13L-16.46 -33.53L-15.73 -32.91L-15.06 -32.25L-14.46 -31.55L-13.98 -30.81L-12.81 -28.23L-8.34 -29.86L-9.10 -32.58L-9.20 -33.47L-9.19 -34.38L-9.11 -35.32L-8.95 -36.27L-8.73 -37.23L-8.45 -38.20L-8.11 -39.17L-5.78 -39.58L-5.12 -38.78L-4.53 -37.97L-3.99 -37.14L-3.52 -36.30L-3.12 -35.46L-2.80 -34.60L-2.60 -33.73L-2.38 -30.91L2.38 -30.91L2.60 -33.73L2.80 -34.60L3.12 -35.46L3.52 -36.30L3.99 -37.14L4.53 -37.97L5.12 -38.78L5.78 -39.58L8.11 -39.17L8.45 -38.20L8.73 -37.23L8.95 -36.27L9.11 -35.32L9.19 -34.38L9.20 -33.47L9.10 -32.58L8.34 -29.86L12.81 -28.23L13.98 -30.81L14.46 -31.55L15.06 -32.25L15.73 -32.91L16.46 -33.53L17.24 -34.13L18.08 -34.69L18.96 -35.22L21.02 -34.03L21.00 -33.00L20.93 -32.00L20.81 -31.02L20.64 -30.07L20.40 -29.17L20.09 -28.30L19.69 -27.51L18.05 -25.21L21.69 -22.15L23.67 -24.17L24.38 -24.70L25.18 -25.15L26.03 -25.55L26.93 -25.88L27.88 -26.17L28.85 -26.41L29.87 -26.61L31.39 -24.79L31.02 -23.83L30.62 -22.91L30.17 -22.03L29.68 -21.20L29.15 -20.43L28.56 -19.72L27.91 -19.11L25.58 -17.51L27.96 -13.39L30.51 -14.62L31.36 -14.87L32.26 -15.03L33.20 -15.10L34.16 -15.11L35.15 -15.06L36.15 -14.95L37.17 -14.79L37.98 -12.56L37.30 -11.78L36.60 -11.05L35.88 -10.38L35.14 -9.77L34.37 -9.23L33.59 -8.76L32.77 -8.41L30.03 -7.71Z"/>
+      <circle r="10"/><circle cx="84" r="8"/>
+      <path class="dim" d="M0 52H84M0 48v8M84 48v8"/>
+      <text x="30" y="49" class="note">a = 84</text>
+    </symbol>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true">
+    <svg class="bg bg-1"><use href="#dwg-gear-pair"/></svg>
+    <svg class="bg bg-2"><use href="#dwg-landing-gear"/></svg>
+    <svg class="bg bg-3"><use href="#dwg-heat-exchanger"/></svg>
+    <svg class="bg bg-4"><use href="#dwg-slider-crank"/></svg>
+  </div>
+
+  <header class="hero" id="top">
     <canvas id="scene" aria-hidden="true"></canvas>
     <svg id="leaders" aria-hidden="true"></svg>
     <div id="balloons" aria-hidden="true"></div>
 
-    <header class="intro">
+    <div class="hero-copy">
+      <p class="eyebrow">Mechanical Engineer</p>
       <h1><span>Duygu</span> <span>Koyuncu</span></h1>
-      <p class="role">Mechanical engineer</p>
-      <p class="message">Portfolio and résumé, currently in&nbsp;pieces. The finished site will be assembled here.</p>
-    </header>
+      <p class="focus">Propulsion and power systems for aircraft and UAV platforms.</p>
+      <p class="where">Ankara, Türkiye</p>
+    </div>
 
     <div class="stage" id="stage"></div>
 
-    <main class="plate">
-      <i class="rivet"></i><i class="rivet"></i><i class="rivet"></i><i class="rivet"></i>
-      <section class="parts" aria-label="What is coming">
+    <div class="hero-foot">
+      <nav class="parts" aria-label="Sections">
         <ol>
-          <li data-part="ring"><b>1</b><span class="will">Projects</span><span class="part">Ring gear, 60T</span></li>
-          <li data-part="planets"><b>2</b><span class="will">Experience</span><span class="part">Planets ×3, 18T</span></li>
-          <li data-part="sun"><b>3</b><span class="will">Résumé</span><span class="part">Sun gear, 24T</span></li>
-          <li data-part="carrier"><b>4</b><span class="will">Contact</span><span class="part">Carrier, 3 pins</span></li>
+          <li data-part="ring"><a href="#experience"><b>1</b><span class="will">Experience</span><span class="part">Ring gear, 60T</span></a></li>
+          <li data-part="planets"><a href="#projects"><b>2</b><span class="will">Projects</span><span class="part">Planets ×3, 18T</span></a></li>
+          <li data-part="sun"><a href="#education"><b>3</b><span class="will">Education</span><span class="part">Sun gear, 24T</span></a></li>
+          <li data-part="carrier"><a href="#skills"><b>4</b><span class="will">Skills</span><span class="part">Carrier, 3 pins</span></a></li>
         </ol>
-      </section>
-      <dl class="gauge needs-js" aria-hidden="true">
-        <div><dt>In</dt><dd><output id="rpm-in">0.0</output> rpm</dd></div>
-        <div><dt>Out</dt><dd><output id="rpm-out">0.0</output> rpm</dd></div>
-        <div><dt>Ratio</dt><dd>3.5 : 1</dd></div>
-      </dl>
+      </nav>
       <div class="control needs-js">
         <button type="button" id="hold" aria-describedby="state"><span class="cap"></span><span class="label">Hold to assemble</span></button>
-        <p id="state" role="status">In pieces</p>
+        <p class="readout" aria-hidden="true"><span><output id="rpm-in">0.0</output> rpm in</span> <span><output id="rpm-out">0.0</output> rpm out</span> <span>3.5 : 1</span></p>
+        <p id="state" role="status">Exploded view</p>
       </div>
-    </main>
-  </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="profile" id="profile" aria-labelledby="profile-h">
+      <h2 id="profile-h" class="label">Profile</h2>
+      <p>Mechanical engineer working on system design, optimisation and integration for aerospace and UAV platforms. I take products through the full development cycle, from initial design and prototyping to testing and documentation.</p>
+      <p>My work centres on propulsion systems, secondary power systems and the interfaces that connect them to next-generation aircraft: leading multidisciplinary work, running ground tests and coordinating complex technical processes.</p>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h"><b class="num">1</b>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when"><time datetime="2023-08">Aug 2023</time> – Present</p>
+          <div>
+            <h3>Propulsion Systems Mechanical Design Engineer</h3>
+            <p class="org">Roketsan Missiles Inc.</p>
+            <ul>
+              <li>Design and analysis for propulsion systems.</li>
+              <li>Product ownership across the whole development cycle: requirements, manufacturing, supply, assembly and testing.</li>
+              <li>Prototype assembly instructions, plus design, production and test documentation.</li>
+              <li>Support for costing, procurement, production, assembly, quality control and testing.</li>
+              <li>Coordination of in-house and subcontractor manufacturing, supply and testing, on site and off site.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when"><time datetime="2022-10">Oct 2022</time> – <time datetime="2023-07">Jul 2023</time></p>
+          <div>
+            <h3>Aircraft Integration Engineer</h3>
+            <p class="org">TRMOTOR Power Systems</p>
+            <ul>
+              <li>Managed secondary power system interfaces for next-generation combat aircraft.</li>
+              <li>Defined propulsion system to aircraft interfaces: aerodynamic, mechanical, electrical and control.</li>
+              <li>Set multidisciplinary interface details to aviation and military standards and wrote engineering coordination notes.</li>
+              <li>Led technical coordination between customers and subcontractors.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when"><time datetime="2021-12">Dec 2021</time> – <time datetime="2022-05">May 2022</time></p>
+          <div>
+            <h3>Candidate Engineer, Propulsion System Engineering</h3>
+            <p class="org">Turkish Aerospace Industries Inc.</p>
+            <ul>
+              <li>Designed and integrated propulsion and secondary power systems, a turbofan engine and an APU, for aircraft platforms.</li>
+              <li>Developed the system architecture for propulsion and secondary power systems.</li>
+              <li>Carried out integration work for aircraft propulsion and auxiliary power units.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when"><time datetime="2021-08">Aug</time> – <time datetime="2021-09">Sep 2021</time></p>
+          <div>
+            <h3>Intern, Propulsion Systems Maintenance and Repair</h3>
+            <p class="org">Turkish Aerospace Industries Inc.</p>
+            <ul>
+              <li>Ground-tested power systems for UAV platforms, including a turbodiesel aviation engine.</li>
+              <li>Carried out maintenance on UAV power systems.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when"><time datetime="2020-08">Aug</time> – <time datetime="2020-09">Sep 2020</time></p>
+          <div>
+            <h3>Intern, Structural Design</h3>
+            <p class="org">TÜBİTAK Space Technologies Research Institute</p>
+            <ul>
+              <li>Structural design and production work for space platforms.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h"><b class="num">2</b>Projects</h2>
+      <div class="sheets">
+        <article class="sheet">
+          <svg class="dwg" viewBox="0 0 200 140" role="img" aria-label="Line drawing of a slider-crank linkage"><use href="#dwg-slider-crank"/></svg>
+          <div class="tb"><h3>Release mechanism optimisation</h3><p class="term">Graduation project · Fall 2021 – Spring 2022</p></div>
+          <p>Optimised the slider-crank mechanism and clamp structure of release systems used in combat aircraft, as part of the TUSAŞ LIFT-UP programme.</p>
+        </article>
+        <article class="sheet">
+          <svg class="dwg" viewBox="0 0 200 140" role="img" aria-label="Line drawing of a light aircraft's main landing gear"><use href="#dwg-landing-gear"/></svg>
+          <div class="tb"><h3>Landing gear</h3><p class="term">Mechanical System Design · Fall 2021 – 2022</p></div>
+          <p>Designed and built a prototype landing gear to the dimensions and parameters of the Cessna 172 Skyhawk.</p>
+        </article>
+        <article class="sheet">
+          <svg class="dwg" viewBox="0 0 200 140" role="img" aria-label="Line drawing of a shell-and-tube heat exchanger"><use href="#dwg-heat-exchanger"/></svg>
+          <div class="tb"><h3>Shell-and-tube heat exchanger</h3><p class="term">Heat Exchanger Design · Spring 2021 – 2022</p></div>
+          <p>Designed a shell-and-tube heat exchanger and produced a working prototype.</p>
+        </article>
+      </div>
+      <ul class="more">
+        <li><h3>Mud extractor drive</h3><p class="term">Machine Elements 1 · Fall 2020 – 2021</p><p>Optimised shaft and gear parameters to deliver the required power, and designed the system.</p></li>
+        <li><h3>Plant layout</h3><p class="term">Spring 2021 – 2022</p><p>Studied aluminium cookware production methods, planned production and laid out the factory.</p></li>
+        <li><h3>Swiss Army knife</h3><p class="term">CAD · Spring 2018 – 2019</p><p>Detailed drawings and a full SolidWorks model of a Swiss Army knife.</p></li>
+        <li><h3>Image processing</h3><p class="term">Computer Programming · Fall 2018 – 2019</p><p>Worked with images in MATLAB.</p></li>
+      </ul>
+    </section>
+
+    <section id="education" aria-labelledby="education-h">
+      <h2 id="education-h"><b class="num">3</b>Education</h2>
+      <div class="edu">
+        <article>
+          <p class="when">2019 – 2022</p>
+          <h3>BS, Mechanical Engineering</h3>
+          <p class="org">Gazi University, Ankara</p>
+          <ul class="tags" aria-label="Coursework">
+            <li>Thermodynamics &amp; heat transfer</li><li>Fluid mechanics &amp; dynamics</li><li>Materials science</li>
+            <li>CAD &amp; simulation</li><li>Mechanics of materials &amp; structures</li><li>Finite element analysis</li>
+            <li>Mechanical systems &amp; automation</li><li>Robotics &amp; control</li><li>Mechatronics &amp; sensors</li>
+            <li>Energy systems &amp; sustainability</li><li>Manufacturing processes</li>
+          </ul>
+        </article>
+        <article>
+          <p class="when">2017 – 2019</p>
+          <h3>Mechanical Engineering</h3>
+          <p class="org">MEF University, Istanbul</p>
+          <p>Transferred to Gazi University on GPA.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h"><b class="num">4</b>Skills</h2>
+      <div class="skills">
+        <div><h3 class="label">Software</h3><ul class="tags"><li>SolidWorks</li><li>CATIA</li><li>AutoCAD</li><li>MATLAB</li><li>Microsoft Office</li></ul></div>
+        <div><h3 class="label">Working style</h3><ul class="tags"><li>Project management</li><li>Leadership</li><li>Teamwork</li><li>Communication</li><li>Time management</li><li>Critical thinking</li></ul></div>
+        <div>
+          <h3 class="label">Languages</h3>
+          <dl class="langs">
+            <div><dt>Turkish</dt><dd>Native</dd></div>
+            <div><dt>English</dt><dd>Fluent · ITEP 4.4 (2022) · YDS 80 (2022) · PTE 63 (2021)</dd></div>
+          </dl>
+        </div>
+        <div><h3 class="label">Events</h3><p>Defence Industry Symposium ’21</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="titleblock">
+    <dl>
+      <div class="tb-name"><dt>Drawn by</dt><dd>Duygu Koyuncu</dd></div>
+      <div><dt>Title</dt><dd>Mechanical Engineer</dd></div>
+      <div><dt>Location</dt><dd>Ankara, Türkiye</dd></div>
+      <div><dt>Sheet</dt><dd>1 of 1</dd></div>
+      <div><dt>Rev</dt><dd>B · Nov 2026</dd></div>
+    </dl>
+    <a class="top" href="#top">Back to top</a>
+  </footer>
 </body>
 </html>
