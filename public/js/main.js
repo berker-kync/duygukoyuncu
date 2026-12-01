@@ -7,6 +7,13 @@ const canvas = $('scene');
 const stage = $('stage');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Words the script writes into the page, in the page's language.
+const TEXT = document.documentElement.lang.startsWith('tr')
+  ? { exploded: 'Patlatılmış görünüş', assembling: 'Birleştiriliyor', assembled: 'Birleştirildi', apart: 'Ayrılıyor',
+      ring: 'Halka dişli', planets: 'Planet dişliler', sun: 'Güneş dişli', carrier: 'Taşıyıcı' }
+  : { exploded: 'Exploded view', assembling: 'Assembling', assembled: 'Assembled', apart: 'Coming apart',
+      ring: 'Ring gear', planets: 'Planets', sun: 'Sun gear', carrier: 'Carrier' };
+
 const IDLE_SPEED = 0.22; // sun gear, rad/s
 const FULL_SPEED = 2 * Math.PI; // 60 rpm; faster than this the teeth strobe at 60 Hz
 const BUILD_TIME = 1.7; // s
@@ -173,7 +180,7 @@ Object.entries(parts).forEach(([name, p], i) => {
     className: 'balloon', textContent: i + 1, href: link.getAttribute('href'), tabIndex: -1,
   }));
   p.balloon.setAttribute('aria-label', link.querySelector('.will').textContent);
-  p.balloon.dataset.label = { ring: 'Ring gear', planets: 'Planets', sun: 'Sun gear', carrier: 'Carrier' }[name];
+  p.balloon.dataset.label = TEXT[name];
   p.balloon.dataset.side = p.out[0] < 0 ? 'left' : 'right';
   p.balloon.addEventListener('pointerenter', () => { highlighted = name; needsFrame = true; });
   p.balloon.addEventListener('pointerleave', () => { highlighted = null; needsFrame = true; });
@@ -354,10 +361,10 @@ function readout() {
   const inRpm = (speed * toRpm).toFixed(1), outRpm = ((speed / RATIO) * toRpm).toFixed(1);
   if (inRpm !== shownIn) $('rpm-in').textContent = shownIn = inRpm;
   if (outRpm !== shownOut) $('rpm-out').textContent = shownOut = outRpm;
-  if (progress === 1) setState('Assembled');
-  else if (holding) setState('Assembling');
-  else if (progress > 0) setState('Coming apart');
-  else setState('Exploded view');
+  if (progress === 1) setState(TEXT.assembled);
+  else if (holding) setState(TEXT.assembling);
+  else if (progress > 0) setState(TEXT.apart);
+  else setState(TEXT.exploded);
 }
 
 let last = performance.now();

@@ -15,4 +15,6 @@
 - No horizontal scroll at 320 or 375; no console errors.
 - Left out until she supplies the right text: "Energy Engineering" (description duplicates the landing gear project) and "Thermodynamics 2" (text cut off).
 - Not tested: a physical phone, Safari, Firefox.
+- Languages: English is the source (`public/index.html`). After editing it, run `python3 scripts/build-tr.py` to rebuild `public/tr/index.html`; the script stops if a translated phrase changed. Turkish text was machine-drafted and should be reviewed by Duygu.
+- Fonts: Michroma (headings), Barlow (body), IBM Plex Mono (labels), each with a Latin Extended file for Turkish letters.
 - Deploy: `git push origin main`. Cloudflare Pages project `duygukoyuncu` (Git integration, branch `main`) publishes `public/`; no framework, no build command.

@@ -1,8 +1,14 @@
-@font-face { font-family: Michroma; src: url(fonts/michroma-latin-400-normal.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: B612; src: url(fonts/b612-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: B612; src: url(fonts/b612-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "B612 Mono"; src: url(fonts/b612-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "B612 Mono"; src: url(fonts/b612-mono-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+/* Each family is split into a Latin file and a Latin Extended file (Turkish letters); browsers fetch the second only when needed. */
+@font-face { font-family: Michroma; src: url(fonts/michroma-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: Michroma; src: url(fonts/michroma-latin-ext-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: Barlow; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: Barlow; src: url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: Barlow; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: Barlow; src: url(fonts/barlow-latin-ext-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-ext-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
 /* Layout: a single blueprint sheet. Hero with the gearbox, then sections down one column of drawing-sheet panels,
    closed by a title block. One look only: white linework on blueprint blue. */
@@ -16,8 +22,8 @@
   --line-faint: rgba(234, 242, 255, .1);
   --cyan: #9fd8ff;
   --display: Michroma, "Eurostile Extended", "Arial Black", sans-serif;
-  --body: B612, "Segoe UI", system-ui, sans-serif;
-  --data: "B612 Mono", ui-monospace, Menlo, monospace;
+  --body: Barlow, "Segoe UI", system-ui, sans-serif;
+  --data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --gutter: clamp(30px, 4.5vw, 64px);
   --measure: 68ch;
   color-scheme: dark;
@@ -27,7 +33,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--line);
-  font: 400 16px/1.6 var(--body);
+  font: 400 17px/1.6 var(--body);
   background-color: var(--ground);
   background-image:
     radial-gradient(ellipse 80% 60% at 70% 0%, rgba(80, 150, 230, .22), transparent 70%),
@@ -92,6 +98,12 @@ body { position: relative; }
 .frame::after { bottom: -5px; right: -5px; border-width: 1px 0 0 1px; }
 
 /* ---------- hero ---------- */
+.lang { display: flex; border: 1px solid var(--line-dim); }
+.lang a { padding: 6px 11px; font: 400 12px/1 var(--data); letter-spacing: .14em; text-decoration: none; color: var(--line-soft); }
+.lang a + a { border-left: 1px solid var(--line-dim); }
+.lang a[aria-current="page"] { background: var(--line); color: var(--ground); }
+.lang a:not([aria-current]):hover { color: var(--line); background: rgba(234, 242, 255, .08); }
+.hero > .lang { position: absolute; z-index: 2; top: max(var(--gutter), env(safe-area-inset-top)); right: max(var(--gutter), env(safe-area-inset-right)); }
 .hero {
   position: relative; z-index: 1;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 24px;
@@ -255,7 +267,8 @@ section p, section li { max-width: var(--measure); }
 .titleblock dt { font: 400 10.5px var(--data); letter-spacing: .16em; text-transform: uppercase; color: var(--line-soft); }
 .titleblock dd { margin: 4px 0 0; font: 400 14px/1.3 var(--data); }
 .tb-name dd { font: 400 16px/1.3 var(--display); }
-.top { display: inline-block; margin-top: 16px; font: 400 12.5px var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--line-soft); }
+.tb-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; }
+.top { display: inline-block; font: 400 12.5px var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--line-soft); }
 
 /* Drawings trace themselves in when they scroll into view. They rest fully drawn. */
 .trace .dwg { stroke-dasharray: 600; animation: trace 2.2s cubic-bezier(.4, 0, .2, 1) both; }
@@ -281,6 +294,8 @@ section p, section li { max-width: var(--measure); }
   .stage { grid-area: 2 / 1; min-height: 300px; }
   .hero-foot { grid-area: 3 / 1; flex-direction: column; align-items: stretch; gap: 22px; }
   .parts ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .part { white-space: normal; }
+  .parts a { align-items: start; }
   .control { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
   #hold { grid-row: auto; }
   #state { grid-column: 1; }
@@ -304,6 +319,8 @@ section p, section li { max-width: var(--measure); }
   .bg { width: 120vw; }
 }
 @media (max-width: 360px) {
+  h2 { font-size: 21px; gap: 12px; }
+  .num { width: 36px; height: 36px; }
   .part { white-space: normal; }
   .langs div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
