@@ -173,6 +173,8 @@ Object.entries(parts).forEach(([name, p], i) => {
     className: 'balloon', textContent: i + 1, href: link.getAttribute('href'), tabIndex: -1,
   }));
   p.balloon.setAttribute('aria-label', link.querySelector('.will').textContent);
+  p.balloon.dataset.label = { ring: 'Ring gear', planets: 'Planets', sun: 'Sun gear', carrier: 'Carrier' }[name];
+  p.balloon.dataset.side = p.out[0] < 0 ? 'left' : 'right';
   p.balloon.addEventListener('pointerenter', () => { highlighted = name; needsFrame = true; });
   p.balloon.addEventListener('pointerleave', () => { highlighted = null; needsFrame = true; });
   p.line = $('leaders').appendChild(document.createElementNS(SVG, 'line'));
@@ -205,7 +207,8 @@ function setHolding(on) {
   root.classList.toggle('holding', on);
 }
 function setState(text) {
-  if ($('state').textContent !== text) $('state').textContent = text;
+  if ($('state').textContent === text) return;
+  $('state').textContent = text;
 }
 
 const button = $('hold');
