@@ -96,7 +96,14 @@ h1 span + span { animation-delay: .35s; }
 .focus { margin: 22px 0 0; max-width: 30ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: var(--line-soft); text-wrap: balance; }
 .where { margin: 14px 0 0; font: 400 13px var(--data); letter-spacing: .12em; text-transform: uppercase; color: var(--line-soft); }
 .where::before { content: ""; display: inline-block; width: 18px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 10px; }
-.focus, .where { animation: settle .7s ease-out backwards .9s; }
+.links { margin: 18px 0 0; }
+.links a { display: inline-flex; align-items: center; gap: 10px; font: 400 13px var(--data); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 14px; border: 1px solid var(--line-dim); border-radius: 2px; transition: background .15s, color .15s, border-color .15s; }
+.links a::after { content: "↗"; letter-spacing: 0; }
+.links a:hover { background: var(--line); color: var(--ground); border-color: var(--line); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.timeline .note { margin: 10px 0 0; color: var(--line-soft); }
+.titleblock dd a { text-decoration-color: var(--line-dim); text-underline-offset: 3px; }
+.focus, .where, .links { animation: settle .7s ease-out backwards .9s; }
 .hero-foot { animation: settle .8s cubic-bezier(.2, .8, .2, 1) backwards .6s; }
 @keyframes scribe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes settle { from { opacity: 0; transform: translateY(14px); } }
@@ -239,7 +246,7 @@ section p, section li { max-width: var(--measure); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  h1 span, .focus, .where, .hero-foot, .trace .dwg { animation: none; }
+  h1 span, .focus, .where, .links, .hero-foot, .trace .dwg { animation: none; }
   .cap, #scene { transition: none; }
   .bg { transform: none; }
 }
